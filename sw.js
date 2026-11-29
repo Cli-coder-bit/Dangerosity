@@ -1,4 +1,4 @@
-const CACHE = 'dangerosity-v08-audit-1';
+const CACHE = 'dangerosity-v08-test-2';
 const CORE = ['./', './index.html', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
