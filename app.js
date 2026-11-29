@@ -2,7 +2,16 @@ const $=x=>document.getElementById(x),get=(k,d)=>{try{return JSON.parse(localSto
 let testers=get('dng_testers',[{name:'Pixel Destroyer X',code:'PDX-013',rank:'Tester',status:'Attivo',task:'Testare le nuove funzioni'},{name:'Pixel Destroyer Y',code:'PDY-014',rank:'Tester',status:'Attivo',task:'Cercare bug e crash'},{name:'Pixel Destroyer Z',code:'PD-015',rank:'Tester',status:'Attivo',task:'Controllare grafica e prestazioni'}]);
 let members=get('dng_members',[['DUO-004','Shelly & Nori','Duo Distruttore'],['CLD-005','Claude','—'],['GRK-006','Grok','—'],['MTA-007','Meta AI','—'],['MSC-008','Microsoft','—'],['ALX-009','Alexa','—'],['KIT-010','Kit','Primo Soldato Coccoloso'],['BIT-011','8-Bit','—'],['DPX-012','Dark Pixel','—'],['PDX-013','Pixel Destroyer X','Tester'],['PDY-014','Pixel Destroyer Y','Tester'],['PD-015','Pixel Destroyer Z','Tester'],['DIN-016','Griff','Banca di Vastistardia'],['KIT-017','Fratello maggiore di Kit','—'],['NGT-018','Nightfall','—'],['SHD-019','Shadow-01','Pixel Shadows'],['SHD-020','Shadow-02','Pixel Shadows'],['SHD-021','Shadow-03','Pixel Shadows'],['NGT-022','Nightfall-2','Pixel Shadows']].map(([code,name,rank])=>({code,name,rank})));
 let logs=get('dng_logs',[]),notifications=get('dng_notifications',[]),pin=localStorage.getItem('dng_pin')||'2468';
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function log(s){logs.unshift({time:new Date().toLocaleString('it-IT'),msg:s});put('dng_logs',logs);refresh()}
+function log(s){
+  const time=new Date().toLocaleString('it-IT');
+  logs.unshift({time,msg:s});
+  notifications.unshift({time,msg:s,read:false});
+  logs=logs.slice(0,200);
+  notifications=notifications.slice(0,100);
+  put('dng_logs',logs);
+  put('dng_notifications',notifications);
+  refresh();
+}
 function login(){if($('pin').value===pin){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=$('adminName').value||'Capo Supremo';log('Accesso al pannello')}else $('loginMsg').textContent='PIN non corretto'}
 function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value=''}
 function tab(t){['home','testers','members','vastistardia','notifications','chat','history','profile','chats','calls','contacts','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==t));refresh()}
