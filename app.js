@@ -15,10 +15,23 @@ function log(s){
 function login(){if($('pin').value===pin){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=$('adminName').value||'Capo Supremo';log('Accesso al pannello')}else $('loginMsg').textContent='PIN non corretto'}
 function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value=''}
 function tab(t){['home','testers','members','vastistardia','notifications','chat','history','profile','chats','calls','contacts','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==t));refresh()}
-function refresh(){$('tc').textContent=testers.length;$('mc').textContent=members.length;$('lc').textContent=logs.length;
-$('testerlist').innerHTML=testers.map((t,i)=>`<div class="item"><b>${esc(t.name)} (${esc(t.code)})</b><label>Grado</label><input id="r${i}" value="${esc(t.rank)}"><label>Stato</label><select id="s${i}"><option ${t.status==='Attivo'?'selected':''}>Attivo</option><option ${t.status==='Sospeso'?'selected':''}>Sospeso</option></select><label>Compito</label><input id="task${i}" value="${esc(t.task)}"><button onclick="saveTester(${i})">Salva</button><button class="danger" onclick="delTester(${i})">Rimuovi</button></div>`).join('');
-$('memberlist').innerHTML=members.map((m,i)=>`<div class="item"><b>${esc(m.name)} (${esc(m.code)})</b><div class="muted">${esc(m.rank)}</div><button class="secondary" onclick="editMember(${i})">Modifica</button></div>`).join('');
-$('historylist').innerHTML=logs.length?logs.map(x=>`<div class="log">${esc(x.time)}<br>${esc(x.msg)}</div>`).join(''):'Nessuna modifica registrata.'}
+
+function refresh(){
+  $('tc').textContent=testers.length;
+  $('mc').textContent=members.length;
+  $('lc').textContent=logs.length;
+
+  $('testerlist').innerHTML=testers.map((t,i)=>`<div class="item"><b>${esc(t.name)} (${esc(t.code)})</b><label>Grado</label><input id="r${i}" value="${esc(t.rank)}"><label>Stato</label><select id="s${i}"><option ${t.status==='Attivo'?'selected':''}>Attivo</option><option ${t.status==='Sospeso'?'selected':''}>Sospeso</option></select><label>Compito</label><input id="task${i}" value="${esc(t.task)}"><button onclick="saveTester(${i})">Salva</button><button class="danger" onclick="delTester(${i})">Rimuovi</button></div>`).join('');
+
+  $('memberlist').innerHTML=members.map((m,i)=>`<div class="item"><b>${esc(m.name)} (${esc(m.code)})</b><div class="muted">${esc(m.rank)}</div><button class="secondary" onclick="editMember(${i})">Modifica</button></div>`).join('');
+
+  $('historylist').innerHTML=logs.length?logs.map(x=>`<div class="log">${esc(x.time)}<br>${esc(x.msg)}</div>`).join(''):'Nessuna modifica registrata.';
+
+  $('notificationcount').textContent=notifications.length+' notifiche · '+notifications.filter(n=>!n.read).length+' non lette';
+
+  $('notificationlist').innerHTML=notifications.length?notifications.map((n,i)=>`<div class="item"><b>${n.read?'📭':'🔔'} ${esc(n.msg)}</b><div class="muted">${esc(n.time)}</div><button class="secondary" onclick="readNotification(${i})">${n.read?'Già letta':'Segna come letta'}</button></div>`).join(''):'<p class="muted">Nessuna notifica al momento.</p>';
+}
+
 function saveTester(i){let t=testers[i];t.rank=$('r'+i).value;t.status=$('s'+i).value;t.task=$('task'+i).value;put('dng_testers',testers);log(`Modificato ${t.name}: grado ${t.rank}, stato ${t.status}, compito ${t.task}`)}
 function delTester(i){if(!confirm('Rimuovere il tester?'))return;let t=testers.splice(i,1)[0];put('dng_testers',testers);log(`Rimosso ${t.name} (${t.code})`)}
 function addTester(){let name=$('tn').value.trim(),code=$('tcode').value.trim();if(!name||!code)return alert('Inserisci nome e codice');testers.push({name,code,rank:'Tester',status:'Attivo',task:'Da assegnare'});put('dng_testers',testers);log(`Aggiunto tester ${name} (${code})`);$('tn').value='';$('tcode').value='';refresh()}
