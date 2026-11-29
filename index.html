@@ -18,6 +18,17 @@
     <p>«I 3 Leggendari non cedono mai!»</p>
   </div>
   <p class="muted">Archivio ufficiale del Regno. Separato dal Registro dei membri.</p>
+</div><div id="notifications" class="card hidden">
+  <h2>🔔 Centro notifiche</h2>
+  <p class="muted">Tutte le notifiche e gli avvisi di Dangerosity.</p>
+
+  <div class="item">
+    <h3>📬 Le tue notifiche</h3>
+    <p id="notificationcount">0 notifiche</p>
+    <div id="notificationlist">
+      <p class="muted">Nessuna notifica al momento.</p>
+    </div>
+  </div>
 </div>
 <div id="chat" class="card hidden"><h2>🤖 Chatty</h2><span class="pill">Demo locale</span><p class="muted">Non collegata a ChatGPT: risponde usando solo i dati salvati in questo browser.</p><div class="chat" id="chatbox"><div class="msg bot">Ciao, Capo Supremo! 👑 Sono Chatty in modalità demo.</div></div><input id="chatinput" placeholder="Scrivi un messaggio" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Invia</button></div>
 <div id="profile" class="card hidden"><h2>👑 Profilo Capo Supremo</h2><img id="myPhoto" src="icon.svg" style="width:90px;height:90px;border-radius:50%;object-fit:cover"><label>Nome visualizzato</label><input id="myName" value="Capo Supremo"><label>Descrizione</label><input id="myBio" value="I 3 Leggendari non cedono mai!"><label>Foto profilo</label><input id="myPhotoFile" type="file" accept="image/*"><button onclick="saveMyProfile()">Salva profilo</button><h2>Collegamento account ChatGPT</h2><div class="item"><p class="muted">Accesso ChatGPT previsto tramite autorizzazione ufficiale. In questa build il collegamento non è ancora attivo: non inserire password o codici qui.</p><button class="secondary" onclick="chatGPTInfo()">Accedi con ChatGPT</button><div id="chatgptStatus" class="muted"></div></div><h2>Profili membri e tester</h2><div id="profileMembers"></div></div>
