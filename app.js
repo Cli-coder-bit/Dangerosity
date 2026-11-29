@@ -31,7 +31,12 @@ function refresh(){
 
   $('notificationlist').innerHTML=notifications.length?notifications.map((n,i)=>`<div class="item"><b>${n.read?'📭':'🔔'} ${esc(n.msg)}</b><div class="muted">${esc(n.time)}</div><button class="secondary" onclick="readNotification(${i})">${n.read?'Già letta':'Segna come letta'}</button></div>`).join(''):'<p class="muted">Nessuna notifica al momento.</p>';
 }
-
+function readNotification(i){
+  if(!notifications[i])return;
+  notifications[i].read=true;
+  put('dng_notifications',notifications);
+  refresh();
+}
 function saveTester(i){let t=testers[i];t.rank=$('r'+i).value;t.status=$('s'+i).value;t.task=$('task'+i).value;put('dng_testers',testers);log(`Modificato ${t.name}: grado ${t.rank}, stato ${t.status}, compito ${t.task}`)}
 function delTester(i){if(!confirm('Rimuovere il tester?'))return;let t=testers.splice(i,1)[0];put('dng_testers',testers);log(`Rimosso ${t.name} (${t.code})`)}
 function addTester(){let name=$('tn').value.trim(),code=$('tcode').value.trim();if(!name||!code)return alert('Inserisci nome e codice');testers.push({name,code,rank:'Tester',status:'Attivo',task:'Da assegnare'});put('dng_testers',testers);log(`Aggiunto tester ${name} (${code})`);$('tn').value='';$('tcode').value='';refresh()}
