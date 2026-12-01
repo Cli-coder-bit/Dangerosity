@@ -12,7 +12,19 @@ function log(s){
   put('dng_notifications',notifications);
   refresh();
 }
-function login(){if($('pin').value===pin){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('welcome').textContent=$('adminName').value||'Capo Supremo';log('Accesso al pannello')}else $('loginMsg').textContent='PIN non corretto'}
+
+function login(){
+  if($('pin').value===pin){
+    $('login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('welcome').textContent=$('adminName').value||'Capo Supremo';
+    log('Accesso al pannello');
+    window.addNotification('Accesso al pannello');
+  }else{
+    $('loginMsg').textContent='PIN non corretto';
+  }
+}
+
 function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value=''}
 function tab(t){['home','testers','members','vastistardia','notifications','chat','history','profile','chats','calls','contacts','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==t));refresh()}
 
