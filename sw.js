@@ -1,5 +1,5 @@
 const CACHE = 'dangerosity-v08-test-2';
-const CORE = ['./', './index.html', './app.js', './manifest.json', './icon.svg'];
+const CORE = ['./', './index.html', './app.js', './notifications.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
