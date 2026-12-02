@@ -29,9 +29,9 @@ function logout(){$('app').classList.add('hidden');$('login').classList.remove('
 function tab(t){['home','testers','members','vastistardia','notifications','chat','history','profile','chats','calls','contacts','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==t));refresh()}
 
 function refresh(){
-  $('tc').textContent=testers.length;
-  $('mc').textContent=members.length;
-  $('lc').textContent=logs.length;
+  if($('tc')) $('tc').textContent=testers.length;
+if($('mc')) $('mc').textContent=members.length;
+if($('lc')) $('lc').textContent=logs.length;
 
   $('testerlist').innerHTML=testers.map((t,i)=>`<div class="item"><b>${esc(t.name)} (${esc(t.code)})</b><label>Grado</label><input id="r${i}" value="${esc(t.rank)}"><label>Stato</label><select id="s${i}"><option ${t.status==='Attivo'?'selected':''}>Attivo</option><option ${t.status==='Sospeso'?'selected':''}>Sospeso</option></select><label>Compito</label><input id="task${i}" value="${esc(t.task)}"><button onclick="saveTester(${i})">Salva</button><button class="danger" onclick="delTester(${i})">Rimuovi</button></div>`).join('');
 
